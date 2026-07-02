@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Verified Account Application Form - Feedback Adjusted</title>
+  <title>Verified Account Application Form - Upload File Count</title>
   <style>
     :root {
       --line-green: #06c755;
@@ -253,6 +253,37 @@
 
     .grid.one { grid-template-columns: 1fr; }
 
+    .field-wide {
+      grid-column: 1 / -1;
+    }
+
+    .phone-under-url {
+      grid-column: 1 / 2;
+    }
+
+    .address-composite {
+      grid-column: 1 / -1;
+      display: grid;
+      gap: 7px;
+    }
+
+    .address-sub-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 2px;
+    }
+
+    .address-sub-field {
+      gap: 6px;
+    }
+
+    .address-sub-field label {
+      color: #1d2939;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
     .field {
       display: grid;
       gap: 7px;
@@ -432,6 +463,12 @@
       display: none;
     }
 
+    .document-description {
+      margin-top: -2px;
+      margin-bottom: 3px;
+      line-height: 1.45;
+    }
+
     .upload-button {
       display: inline-flex;
       align-items: center;
@@ -445,6 +482,43 @@
       color: white;
       font-weight: 900;
       cursor: pointer;
+    }
+
+    .file-upload-status {
+      display: grid;
+      gap: 3px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 12px auto 0;
+      padding: 9px 12px;
+      border: 1px solid #e5eaf2;
+      border-radius: 12px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .file-upload-status strong {
+      color: inherit;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .file-upload-status span {
+      color: var(--muted);
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .file-upload-status.has-files {
+      border-color: rgba(6, 199, 85, 0.28);
+      background: rgba(6, 199, 85, 0.08);
+      color: var(--line-green-dark);
+    }
+
+    .file-upload-status.has-files span {
+      color: #344054;
     }
 
     .review-grid {
@@ -486,7 +560,10 @@
 
     .review-row:first-child { border-top: 0; }
     .review-row span { color: var(--muted); }
-    .review-row strong { overflow-wrap: anywhere; }
+    .review-row strong {
+      overflow-wrap: anywhere;
+      white-space: pre-line;
+    }
 
     .submission-alert {
       position: relative;
@@ -798,7 +875,7 @@
       .stepper { grid-template-columns: 1fr; gap: 12px; }
       .stepper::before { display: none; }
       .step { grid-template-columns: 36px 1fr; justify-items: start; text-align: left; }
-      .grid, .choice-grid, .review-grid, .alert-list { grid-template-columns: 1fr; }
+      .grid, .choice-grid, .review-grid, .alert-list, .address-sub-fields { grid-template-columns: 1fr; }
       .section-head { flex-direction: column; }
     }
 
@@ -821,7 +898,7 @@
       <div>
         <div class="brand"><span class="brand-mark">L</span> LINE for Business</div>
         <h1>Verified Account Application Form</h1>
-        <p>Revised flow: synchronized account information first, mandatory applicant information second, account type third, dynamic business or organization details fourth, including address and phone number, and final review before submission.</p>
+        <p>Revised flow: synchronized account information first, mandatory applicant information second, account type third, dynamic business, company, or organization details fourth, and final review before submission.</p>
       </div>
       <div class="status-chip"><span class="status-dot"></span> System-synced account profile</div>
     </section>
@@ -832,7 +909,7 @@
           <div class="step active" data-step-label="1"><span class="step-number">1</span><span>Account Information</span></div>
           <div class="step" data-step-label="2"><span class="step-number">2</span><span>Applicant Information</span></div>
           <div class="step" data-step-label="3"><span class="step-number">3</span><span>Type of Account</span></div>
-          <div class="step" data-step-label="4"><span class="step-number">4</span><span>Business / Organization</span></div>
+          <div class="step" data-step-label="4"><span class="step-number">4</span><span>Business / Company / Organization</span></div>
           <div class="step" data-step-label="5"><span class="step-number">5</span><span>Review & Submit</span></div>
         </div>
       </div>
@@ -940,8 +1017,8 @@
           <section class="panel" data-panel="3">
             <div class="section-head">
               <div>
-                <h2>4. Business / Organization Information</h2>
-                <p>The required fields below are customized automatically based on the selected account type. Business / Organization Address and Phone Number are required for every account type.</p>
+                <h2>4. Business / Company / Organization Information</h2>
+                <p>The required fields below are customized automatically based on the selected account type.</p>
               </div>
               <span class="sync-badge" id="selectedTypeBadge">Type not selected</span>
             </div>
@@ -972,7 +1049,7 @@
                 <div class="review-list" id="reviewType"></div>
               </div>
               <div class="review-card">
-                <h3>Business / Organization Information</h3>
+                <h3>Business / Company / Organization Information</h3>
                 <div class="review-list" id="reviewBusiness"></div>
               </div>
             </div>
@@ -1073,6 +1150,86 @@
       "เว็บไซต์ & บล็อก": ["ศิลปะและวิทยาศาสตร์", "คอมพิวเตอร์", "ธุรกิจและเศรษฐศาสตร์", "เกี่ยวกับการศึกษา", "องค์กรสาธารณะ", "ข่าว, สื่อมวลชน", "บันเทิง", "สุขภาพและความแข็งแรง", "บ้านและสวน", "ที่เกี่ยวในพื้นที่, การท่องเที่ยว", "เว็บไซต์ส่วนบุคคล, บล็อก", "ความบันเทิง, กีฬา", "เว็บไซต์อ้างอิง", "พื้นที่", "สาขาวิทยาศาสตร์", "สังคม, วัฒนธรรม", "สำหรับเด็ก", "เว็บไซต์และบล็อก(อื่นๆ)"]
     };
 
+    const thailandProvinces = [
+      "Amnat Charoen",
+      "Ang Thong",
+      "Bangkok",
+      "Bueng Kan",
+      "Buri Ram",
+      "Chachoengsao",
+      "Chai Nat",
+      "Chaiyaphum",
+      "Chanthaburi",
+      "Chiang Mai",
+      "Chiang Rai",
+      "Chon Buri",
+      "Chumphon",
+      "Kalasin",
+      "Kamphaeng Phet",
+      "Kanchanaburi",
+      "Khon Kaen",
+      "Krabi",
+      "Lampang",
+      "Lamphun",
+      "Loei",
+      "Lop Buri",
+      "Mae Hong Son",
+      "Maha Sarakham",
+      "Mukdahan",
+      "Nakhon Nayok",
+      "Nakhon Pathom",
+      "Nakhon Phanom",
+      "Nakhon Ratchasima",
+      "Nakhon Sawan",
+      "Nakhon Si Thammarat",
+      "Nan",
+      "Narathiwat",
+      "Nong Bua Lam Phu",
+      "Nong Khai",
+      "Nonthaburi",
+      "Pathum Thani",
+      "Pattani",
+      "Phang Nga",
+      "Phatthalung",
+      "Phayao",
+      "Phetchabun",
+      "Phetchaburi",
+      "Phichit",
+      "Phitsanulok",
+      "Phra Nakhon Si Ayutthaya",
+      "Phrae",
+      "Phuket",
+      "Prachin Buri",
+      "Prachuap Khiri Khan",
+      "Ranong",
+      "Ratchaburi",
+      "Rayong",
+      "Roi Et",
+      "Sa Kaeo",
+      "Sakon Nakhon",
+      "Samut Prakan",
+      "Samut Sakhon",
+      "Samut Songkhram",
+      "Saraburi",
+      "Satun",
+      "Sing Buri",
+      "Sisaket",
+      "Songkhla",
+      "Sukhothai",
+      "Suphan Buri",
+      "Surat Thani",
+      "Surin",
+      "Tak",
+      "Trang",
+      "Trat",
+      "Ubon Ratchathani",
+      "Udon Thani",
+      "Uthai Thani",
+      "Uttaradit",
+      "Yala",
+      "Yasothon"
+];
+
     const accountTypeLabels = {
       local: "Local Business / Non-registered Company",
       registered: "Registered Company",
@@ -1126,6 +1283,11 @@
         return;
       }
 
+      const profileTerm = type === "local" ? "Business" : type === "registered" ? "Company" : "Organization";
+      const provinceOptions = thailandProvinces
+        .map((province) => `<option value="${escapeHtml(province)}">${escapeHtml(province)}</option>`)
+        .join("");
+
       const modeSelect = `
         <div class="field">
           <label for="businessMode">Type of business <span class="required">*</span></label>
@@ -1137,16 +1299,30 @@
           </select>
         </div>`;
 
-      const addressPhoneFields = `
-        <div class="field">
-          <label for="businessOrgAddress">Business / Organization Address <span class="required">*</span></label>
-          <textarea id="businessOrgAddress" name="businessOrgAddress" placeholder="Enter business or organization address" required></textarea>
-          <div class="help">Use the address that should be reviewed for verification.</div>
-        </div>
-        <div class="field">
-          <label for="businessOrgPhone">Business / Organization Phone Number <span class="required">*</span></label>
-          <input class="input" id="businessOrgPhone" name="businessOrgPhone" type="tel" inputmode="tel" maxlength="30" placeholder="Enter business or organization phone number" required />
+      const phoneField = `
+        <div class="field phone-under-url">
+          <label for="businessOrgPhone">${profileTerm} Phone Number <span class="required">*</span></label>
+          <input class="input" id="businessOrgPhone" name="businessOrgPhone" type="tel" inputmode="tel" maxlength="30" placeholder="Enter phone number" required />
           <div class="help">Enter a reachable phone number for verification contact.</div>
+        </div>`;
+
+      const addressFields = `
+        <div class="field address-composite field-wide">
+          <label for="businessOrgAddress">${profileTerm} Address <span class="required">*</span></label>
+          <textarea id="businessOrgAddress" name="businessOrgAddress" placeholder="Enter street address, building, sub-district, and district" required></textarea>
+          <div class="address-sub-fields" aria-label="Address sub-information">
+            <div class="field address-sub-field">
+              <label for="businessOrgProvince">Province <span class="required">*</span></label>
+              <select class="select" id="businessOrgProvince" name="businessOrgProvince" required>
+                <option value="">Select Thailand province</option>
+                ${provinceOptions}
+              </select>
+            </div>
+            <div class="field address-sub-field">
+              <label for="businessOrgZipCode">ZIP Code <span class="required">*</span></label>
+              <input class="input" id="businessOrgZipCode" name="businessOrgZipCode" type="text" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Enter a 5-digit Thailand ZIP code" placeholder="Enter 5-digit ZIP code" required />
+            </div>
+          </div>
         </div>`;
 
       if (type === "local") {
@@ -1162,29 +1338,32 @@
             <input class="input" id="businessUrl" name="businessUrl" type="url" placeholder="https://example.com or social profile URL" required />
             <div class="help">Use a website, marketplace, social profile, or public business URL.</div>
           </div>
-          ${addressPhoneFields}`;
+          ${phoneField}
+          ${addressFields}`;
       }
 
       if (type === "registered") {
         dynamicFields.className = "grid";
         dynamicFields.innerHTML = `
           <div class="field">
-            <label for="businessName">Company / Organization Name <span class="required">*</span></label>
-            <input class="input" id="businessName" name="businessName" type="text" placeholder="Enter company / organization name" required />
+            <label for="businessName">Company Name <span class="required">*</span></label>
+            <input class="input" id="businessName" name="businessName" type="text" placeholder="Enter company name" required />
           </div>
           ${modeSelect}
           <div class="field">
-            <label for="websiteUrl">Company / Organization Website URL <span class="required">*</span></label>
-            <input class="input" id="websiteUrl" name="websiteUrl" type="url" placeholder="https://company-or-organization.com" required />
+            <label for="websiteUrl">Company URL <span class="required">*</span></label>
+            <input class="input" id="websiteUrl" name="websiteUrl" type="url" placeholder="https://company.com" required />
           </div>
           <div class="field">
-            <label for="businessEmail">Company / Organization Email <span class="required">*</span></label>
-            <input class="input" id="businessEmail" name="businessEmail" type="email" placeholder="contact@example.com" required />
+            <label for="businessEmail">Company Email <span class="required">*</span></label>
+            <input class="input" id="businessEmail" name="businessEmail" type="email" placeholder="contact@company.com" required />
           </div>
-          ${addressPhoneFields}
+          ${phoneField}
+          ${addressFields}
           <div class="field">
-            <label>Business Document Attached <span class="required">*</span></label>
-            ${uploadTemplate("businessDocument", "Upload business registration document")}
+            <label>Company Document Attached <span class="required">*</span></label>
+            <div class="help document-description">Certificate of Incorporation is mandatory document to review and if you have other supporting document that related on your business you can also attached more file.</div>
+            ${uploadTemplate("businessDocument", "Upload company document(s)")}
           </div>`;
       }
 
@@ -1192,8 +1371,8 @@
         dynamicFields.className = "grid";
         dynamicFields.innerHTML = `
           <div class="field">
-            <label for="organizationName">Company / Organization Name <span class="required">*</span></label>
-            <input class="input" id="organizationName" name="organizationName" type="text" placeholder="Enter company / organization name" required />
+            <label for="organizationName">Organization Name <span class="required">*</span></label>
+            <input class="input" id="organizationName" name="organizationName" type="text" placeholder="Enter organization name" required />
           </div>
           <div class="field">
             <label for="organizationType">Type of Organization <span class="required">*</span></label>
@@ -1203,10 +1382,21 @@
               <option>Private</option>
             </select>
           </div>
-          ${addressPhoneFields}
           <div class="field">
-            <label>Official Document Attached <span class="required">*</span></label>
-            ${uploadTemplate("officialDocument", "Upload official document")}
+            <label for="organizationWebsite">Organization Website <span class="required">*</span></label>
+            <input class="input" id="organizationWebsite" name="organizationWebsite" type="url" placeholder="https://organization.org" required />
+          </div>
+          <div class="field">
+            <label for="organizationEmail">Organization Email <span class="required">*</span></label>
+            <input class="input" id="organizationEmail" name="organizationEmail" type="email" placeholder="contact@organization.org" required />
+            <div class="help">Please provide an email address under your organization domain, such as name@organization.org.</div>
+          </div>
+          ${phoneField}
+          ${addressFields}
+          <div class="field">
+            <label>Organization Document Attached <span class="required">*</span></label>
+            <div class="help document-description">Please upload certified documentation establishing your organization's legal standing and confirming your delegated authority to represent the entity.</div>
+            ${uploadTemplate("officialDocument", "Upload organization document(s)")}
           </div>`;
       }
     }
@@ -1217,11 +1407,14 @@
           <div>
             <div style="font-size: 28px; color: var(--blue); font-weight: 900;">↥</div>
             <strong>Click or drag file here to upload</strong>
-            <div class="help">Accepted files: JPG, PNG, PDF. Max file size: 5 MB.</div>
+            <div class="help">Accepted files: JPG, PNG, PDF. You can upload multiple files. Max file size: 5 MB each.</div>
             <span class="upload-button">${label}</span>
-            <div class="help" data-file-name="${id}">No file selected</div>
+            <div class="file-upload-status" data-file-name="${id}">
+              <strong>0 files uploaded</strong>
+              <span>The number of uploaded files will appear here.</span>
+            </div>
           </div>
-          <input id="${id}" name="${id}" type="file" accept=".jpg,.jpeg,.png,.pdf" required />
+          <input id="${id}" name="${id}" type="file" accept=".jpg,.jpeg,.png,.pdf" multiple required />
         </label>`;
     }
 
@@ -1274,11 +1467,21 @@
     function renderReview() {
       const data = new FormData(form);
       const type = getAccountType();
+      const profileTerm = type === "local" ? "Business" : type === "registered" ? "Company" : "Organization";
       const fileName = (id) => {
         const input = document.getElementById(id);
-        return input && input.files && input.files[0] ? input.files[0].name : "Not uploaded";
+        if (!input || !input.files || input.files.length === 0) return "0 files uploaded";
+        const files = [...input.files];
+        const countLabel = files.length === 1 ? "1 file uploaded" : `${files.length} files uploaded`;
+        const fileNames = files.map((file) => file.name).join(", ");
+        return `${countLabel}: ${fileNames}`;
       };
-
+      const addressSummary = () => {
+        const street = data.get("businessOrgAddress");
+        const province = data.get("businessOrgProvince");
+        const zipCode = data.get("businessOrgZipCode");
+        return [street, province, zipCode ? `ZIP ${zipCode}` : ""].filter(Boolean).join(", ");
+      };
       document.getElementById("reviewAccount").innerHTML = rows([
         ["OA Name", state.syncedAccount.oaName],
         ["Basic / Premium ID", state.syncedAccount.oaId],
@@ -1294,7 +1497,7 @@
 
       document.getElementById("reviewType").innerHTML = rows([
         ["Selected Type", accountTypeLabels[type] || "-"],
-        ["Requirement Set", type === "local" ? "Local business inputs with address and phone" : type === "registered" ? "Company profile with address, phone, and document" : "Organization profile with address, phone, and official document"]
+        ["Requirement Set", type === "local" ? "Local business inputs with phone under URL and blended address" : type === "registered" ? "Company profile with phone under contact info, blended address, and document" : "Organization profile with website, domain email, phone, blended address, and official document"]
       ]);
 
       let businessRows = [];
@@ -1303,26 +1506,28 @@
           ["Business Name", data.get("businessName")],
           ["Type of Business", data.get("businessMode")],
           ["Business URL", data.get("businessUrl")],
-          ["Business / Organization Address", data.get("businessOrgAddress")],
-          ["Business / Organization Phone Number", data.get("businessOrgPhone")]
+          [`${profileTerm} Phone Number`, data.get("businessOrgPhone")],
+          [`${profileTerm} Address`, addressSummary()]
         ];
       } else if (type === "registered") {
         businessRows = [
-          ["Company / Organization Name", data.get("businessName")],
+          ["Company Name", data.get("businessName")],
           ["Type of Business", data.get("businessMode")],
-          ["Company / Organization Website URL", data.get("websiteUrl")],
-          ["Company / Organization Email", data.get("businessEmail")],
-          ["Business / Organization Address", data.get("businessOrgAddress")],
-          ["Business / Organization Phone Number", data.get("businessOrgPhone")],
-          ["Business Document", fileName("businessDocument")]
+          ["Company URL", data.get("websiteUrl")],
+          ["Company Email", data.get("businessEmail")],
+          [`${profileTerm} Phone Number`, data.get("businessOrgPhone")],
+          [`${profileTerm} Address`, addressSummary()],
+          ["Company Document Attached", fileName("businessDocument")]
         ];
       } else if (type === "organization") {
         businessRows = [
-          ["Company / Organization Name", data.get("organizationName")],
+          ["Organization Name", data.get("organizationName")],
           ["Type of Organization", data.get("organizationType")],
-          ["Business / Organization Address", data.get("businessOrgAddress")],
-          ["Business / Organization Phone Number", data.get("businessOrgPhone")],
-          ["Official Document", fileName("officialDocument")]
+          ["Organization Website", data.get("organizationWebsite")],
+          ["Organization Email", data.get("organizationEmail")],
+          [`${profileTerm} Phone Number`, data.get("businessOrgPhone")],
+          [`${profileTerm} Address`, addressSummary()],
+          ["Organization Document Attached", fileName("officialDocument")]
         ];
       }
       document.getElementById("reviewBusiness").innerHTML = rows(businessRows);
@@ -1341,6 +1546,21 @@
         .replaceAll("'", "&#039;");
     }
 
+    function updateFileUploadStatus(input) {
+      const status = document.querySelector(`[data-file-name="${input.id}"]`);
+      if (!status) return;
+      const files = input.files ? [...input.files] : [];
+      if (files.length === 0) {
+        status.classList.remove("has-files");
+        status.innerHTML = `<strong>0 files uploaded</strong><span>The number of uploaded files will appear here.</span>`;
+        return;
+      }
+      const countText = `${files.length} ${files.length === 1 ? "file" : "files"} uploaded`;
+      const fileNames = files.map((file) => file.name).join(", ");
+      status.classList.add("has-files");
+      status.innerHTML = `<strong>${escapeHtml(countText)}</strong><span>${escapeHtml(fileNames)}</span>`;
+    }
+
     categorySelect.addEventListener("change", () => {
       renderSubcategories();
     });
@@ -1350,8 +1570,7 @@
         renderDynamicFields();
       }
       if (event.target.type === "file") {
-        const label = document.querySelector(`[data-file-name="${event.target.id}"]`);
-        if (label) label.textContent = event.target.files[0] ? event.target.files[0].name : "No file selected";
+        updateFileUploadStatus(event.target);
       }
     });
 
